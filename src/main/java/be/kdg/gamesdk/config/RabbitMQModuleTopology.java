@@ -3,7 +3,6 @@ package be.kdg.gamesdk.config;
 import org.springframework.amqp.core.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -11,13 +10,23 @@ import org.springframework.context.annotation.Configuration;
 
 public class RabbitMQModuleTopology {
 
-    @Value("${game.name}")
-    private static String gameName;
-
-    private static String gameRoutingKey =RoutingKeyTransformer.transformGameNameToQueueName(gameName);
 
 
-    public static final String MATCH_MAKING_QUEUE = gameRoutingKey+".match_making_q";
+    private final String gameRoutingKey;
+
+    // Dynamic queue name
+    private final String matchmakingQueue;
+
+    public RabbitMQModuleTopology(@Value("${game.name}") String gameName) {
+        this.gameRoutingKey = RoutingKeyTransformer.transformGameNameToQueueName(gameName);
+        this.matchmakingQueue = gameRoutingKey + ".match_making_q";
+    }
+
+    public String getMatchmakingQueue() {
+        return matchmakingQueue;
+    }
+
+
     public static final String ACH_QUEUE = "user_finished_game_session_q";
     public static final String ACH_EXCHANGE = "achievement_exchange";
 
@@ -28,6 +37,7 @@ public class RabbitMQModuleTopology {
 
     @Autowired
     private AmqpAdmin amqpAdmin;
+
 
 
 
@@ -42,7 +52,7 @@ public class RabbitMQModuleTopology {
 
     @Bean
     Queue lobbyQueue() {
-        Queue queue = new Queue(MATCH_MAKING_QUEUE, false);
+        Queue queue = new Queue(getMatchmakingQueue(), false);
         amqpAdmin.declareQueue(queue);
         return queue;
     }
@@ -78,7 +88,7 @@ public class RabbitMQModuleTopology {
     Binding bindAchievementExchangeToUserFinishedGameSessionQueue() {
         Binding binding = BindingBuilder.bind(userFinishedAGameSessionQueue())
                 .to(achievementExchange())
-                .with("battleships.user_finished_game_session");
+                .with("user_finished_game_session");
         amqpAdmin.declareBinding(binding);
         return binding;
     }
