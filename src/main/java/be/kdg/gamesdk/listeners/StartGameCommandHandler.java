@@ -23,7 +23,7 @@ public class StartGameCommandHandler {
         this.objectMapper = objectMapper;
     }
 
-    @RabbitListener(queues = "#{rabbitMQModuleTopology.startGameQueueName}", messageConverter = "#{jackson2JsonMessageConverter}")
+    @RabbitListener(queues = "#{rabbitMQModuleTopology.matchmakingQueue}", messageConverter = "#{jackson2JsonMessageConverter}")
     public void handleStartGame(EventMessage eventMessage) {
         log.info("Received Start Game Event: {}", eventMessage);
 

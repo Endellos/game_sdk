@@ -1,6 +1,6 @@
 plugins {
-    id 'java'
-    id 'org.springframework.boot' version '3.4.0'
+    id 'java-library'
+    id 'org.springframework.boot' version '3.4.0' apply(false)
     id 'io.spring.dependency-management' version '1.1.6'
 }
 
@@ -23,21 +23,47 @@ repositories {
     mavenCentral()
 }
 
-dependencies {
-    implementation 'org.springframework.boot:spring-boot-starter'
-    implementation 'org.springframework.boot:spring-boot-starter-amqp'
-    implementation 'com.fasterxml.jackson.core:jackson-core'
-    implementation 'com.fasterxml.jackson.core:jackson-databind'
-    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+dependencyManagement {
+    imports {
+        mavenBom org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES
+    }
+}
 
+//dependencies {
+//    implementation 'org.springframework.boot:spring-boot-starter'
+//    implementation 'org.springframework.boot:spring-boot-starter-amqp'
+//    implementation 'com.fasterxml.jackson.core:jackson-core'
+//    implementation 'com.fasterxml.jackson.core:jackson-databind'
+//    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+//
+//    implementation 'org.springframework.boot:spring-boot-configuration-processor:3.4.0'
+//
+//
+//    compileOnly 'org.projectlombok:lombok'
+//    annotationProcessor 'org.projectlombok:lombok'
+//
+//
+//
+//    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+//    testImplementation 'org.springframework.amqp:spring-rabbit-test'
+//    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+//}
+dependencies {
+    // Core dependencies required by your SDK
+    api 'org.springframework.boot:spring-boot-starter-amqp' // Exposes AMQP to library consumers
+    api 'com.fasterxml.jackson.core:jackson-core'          // Exposes Jackson core to consumers
+    api 'com.fasterxml.jackson.core:jackson-databind'      // Exposes Jackson databind to consumers
+    api 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310' // Handles Java 8 time API serialization
+
+    // Dependencies for internal use only, not exposed to consumers
+    implementation 'org.springframework.boot:spring-boot-starter'
     implementation 'org.springframework.boot:spring-boot-configuration-processor:3.4.0'
 
-
+    // Compile-only and annotation processor dependencies
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
 
-
-
+    // Test dependencies
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.amqp:spring-rabbit-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

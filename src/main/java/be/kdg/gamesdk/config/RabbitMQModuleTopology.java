@@ -1,10 +1,14 @@
 package be.kdg.gamesdk.config;
 
 import org.springframework.amqp.core.*;
+import org.springframework.amqp.rabbit.annotation.EnableRabbit;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.context.annotation.Primary;
 
 @Configuration
 
@@ -15,7 +19,7 @@ public class RabbitMQModuleTopology {
     private final String gameRoutingKey;
 
     // Dynamic queue name
-    private final String matchmakingQueue;
+    public final String matchmakingQueue;
 
     public RabbitMQModuleTopology(@Value("${game.name}") String gameName) {
         this.gameRoutingKey = RoutingKeyTransformer.transformGameNameToQueueName(gameName);
@@ -44,6 +48,7 @@ public class RabbitMQModuleTopology {
     // LOBBY EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
 
     @Bean
+    @Lazy
     TopicExchange lobbyExchange() {
         TopicExchange exchange = new TopicExchange("lobby_exchange");
         amqpAdmin.declareExchange(exchange);
@@ -51,6 +56,7 @@ public class RabbitMQModuleTopology {
     }
 
     @Bean
+    @Lazy
     Queue lobbyQueue() {
         Queue queue = new Queue(getMatchmakingQueue(), false);
         amqpAdmin.declareQueue(queue);
@@ -58,6 +64,7 @@ public class RabbitMQModuleTopology {
     }
 
     @Bean
+    @Lazy
     Binding bindLobbyExchangeToMatchMakingQueue() {
         Binding binding = BindingBuilder.bind(lobbyQueue())
                 .to(lobbyExchange())
@@ -68,6 +75,7 @@ public class RabbitMQModuleTopology {
 
     // Achievement EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
     @Bean
+    @Lazy
     TopicExchange achievementExchange() {
         TopicExchange exchange = new TopicExchange(ACH_EXCHANGE);
         amqpAdmin.declareExchange(exchange);
@@ -76,6 +84,7 @@ public class RabbitMQModuleTopology {
 
 
     @Bean
+    @Lazy
     Queue userFinishedAGameSessionQueue() {
         Queue queue = new Queue(ACH_QUEUE, false);
         amqpAdmin.declareQueue(queue);
@@ -85,6 +94,7 @@ public class RabbitMQModuleTopology {
 
 
     @Bean
+    @Lazy
     Binding bindAchievementExchangeToUserFinishedGameSessionQueue() {
         Binding binding = BindingBuilder.bind(userFinishedAGameSessionQueue())
                 .to(achievementExchange())
@@ -98,6 +108,7 @@ public class RabbitMQModuleTopology {
 
 
     @Bean
+    @Lazy
     DirectExchange dataAnalyticsExchange() {
         DirectExchange exchange = new DirectExchange(DATA_ANALYTICS_EXCHANGE);
         amqpAdmin.declareExchange(exchange);
@@ -105,6 +116,7 @@ public class RabbitMQModuleTopology {
     }
 
     @Bean
+    @Lazy
     Queue dataAnalyticsQueue() {
         Queue queue = new Queue(DATA_ANALYTICS_QUEUE, false);
         amqpAdmin.declareQueue(queue);
@@ -112,6 +124,7 @@ public class RabbitMQModuleTopology {
     }
 
     @Bean
+    @Lazy
     Binding bindDataAnalyticsExchangeToQueue() {
         Binding binding = BindingBuilder.bind(dataAnalyticsQueue())
                 .to(dataAnalyticsExchange())

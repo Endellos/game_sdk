@@ -35,12 +35,12 @@ You need to write your own implementation of the StartGameSessionUseCase.
 @Service
 public class MyGameStartGameSessionUseCase implements StartGameSessionUseCase {
 
-    @Override
-    public void startGameSession(StartGameSessionCommand command) {
-        // Your custom game logic for starting the session
-        // Example: Initialize game state, players, board, etc.
-        System.out.println("Starting game with players: " + command.getPlayer1().getName() + " and " + command.getPlayer2().getName());
-    }
+ @Override
+ public void startGameSession(StartGameSessionCommand command) {
+  // Your custom game logic for starting the session
+  // Example: Initialize game state, players, board, etc.
+  System.out.println("Starting game with players: " + command.player1().username() + " and " + command.player2().username());
+ }
 }
 ```
 
