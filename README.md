@@ -10,13 +10,14 @@ The Bandit Games SDK provides the following features:
 
 - **AMQP Messaging** - Facilitates communication with the Bandit Games messaging service.
 - **All external communication** - The SDK handles all external communication with the Bandit Games platform. Letting you focus on building an amazing game.
+- **Security** - The SDK partially handles security and SSO for you.  
 
 ## Getting Started
 Add the Bandit Games SDK to your project by adding the following dependency to your `build.gradle` file:
 
 ## Usage
 ### Setup
-Add the name of the game to the `bandit.properties` file. This file should be located in the `resources` directory of your project.
+Add the name of the game to the `application.properties` file. This file should be located in the `resources` directory of your project.
 It is important to note that the name of the game should be unique and spelled exactly the same way as when you register it in
 the BanditGames website.
 

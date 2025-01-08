@@ -1,7 +1,41 @@
 spring:
+  application:
+    name: SDKApplication
+
+
+
+---
+spring:
+  profiles: dev
+
   rabbitmq:
     host: localhost
     port: 5672
     username: myuser
     password: mypassword
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:8180/realms/BG/protocol/openid-connect/certs
+          issuer-uri: http://localhost:8180/realms/BG
+
+---
+spring:
+  profiles: prod
+
+  rabbitmq:
+      host: 48.209.190.184
+      port: 5672
+      username: myuser
+      password: mypassword
+
+  security:
+      oauth2:
+        resourceserver:
+          jwt:
+            jwk-set-uri: https://lemur-2.cloud-iam.com/auth/realms/integ5/protocol/openid-connect/certs
+            issuer-uri: https://lemur-2.cloud-iam.com/auth/realms/integ5
+
 

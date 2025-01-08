@@ -20,9 +20,17 @@ public class YamlPropertySourceFactory implements PropertySourceFactory {
 
     @Override
     public PropertySource<?> createPropertySource(String name, EncodedResource encodedResource) {
+//        System.out.println("System Properties: " + System.getProperties());
+        System.out.println("Environment Variables: " + System.getenv());
         // Get the active profile (either from environment variable or system property)
         String activeProfile = Optional.ofNullable(System.getenv("SPRING_PROFILES_ACTIVE"))
-                .orElse(System.getProperty("spring.profiles.active"));
+                .orElse(Optional.ofNullable(System.getProperty("spring.profiles.active"))
+                        .orElse("dev"));
+
+
+
+
+
 
         log.info("SDK active profile: " + activeProfile);
         assert activeProfile != null;

@@ -9,13 +9,13 @@ import java.util.UUID;
  * </p>
  *
  * @param gameName       The name of the game.
- * @param userId         The unique identifier of the user whose performance is being recorded.
+ * @param playerId         The unique identifier of the user whose performance is being recorded.
  * @param sessionId      The unique identifier of the session during which the game was played.
  * @param userPerformance The JSON string representing the user’s performance data (customized per game).
  */
 public record AchievementGameOverEvent(
         String gameName,
-        UUID userId,
+        UUID playerId,
         UUID sessionId,
         UserPerformance userPerformance
 ) {}
