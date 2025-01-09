@@ -13,7 +13,32 @@ The Bandit Games SDK provides the following features:
 - **Security** - The SDK partially handles security and SSO for you.  
 
 ## Getting Started
-Add the Bandit Games SDK to your project by adding the following dependency to your `build.gradle` file:
+### Building the Bandit Games SDK
+
+1. **Clone the Repository**  
+   Clone this repository to your local machine.
+
+2. **Build the Project**  
+   Use one of the following commands to build the project:
+
+   ```bash
+   ./gradlew clean build
+   ```
+   or
+   ```bash
+   gradlew jar
+   ```
+
+   This will generate a JAR file in the `build/libs` directory. The generated JAR file is the Bandit Games SDK that you can use in your project.
+   Copy the generated JAR file to your project.
+3. **Add the SDK to Your Project**  
+
+   Add the Bandit Games SDK to your project by including the following dependency in your `build.gradle` file:
+
+   ```groovy
+   implementation files('gameSDK-0.0.1-SNAPSHOT.jar')
+   ```
+
 
 ## Usage
 ### Setup
@@ -152,4 +177,27 @@ public class AchievementAdapter implements AchievementPort {
         achievementsPublisher.publishAchievementsEvent(eventWinner, eventLoser);
     }
 }
+```
+### Registering the Game
+After your game is ready, you need to register it on the BanditGames platform. Very important is to provide the name of the game exactly as it is in the `application.properties` file.
+
+- **Achievements**: You need to provide the achievements that you have implemented in your game. Input them in the text area in a json format.
+#### Example:
+```
+{
+  "achievements": [
+  {
+  "gameName": "Click Fast",
+  "name": "10 clicks",
+  "description": "Click more than 10 times.",
+  "criteria": [
+  {
+  "key": "score",
+  "operator": ">=",
+  "value": 10
+  }
+  ]
+  }
+  ]
+  }
 ```
